@@ -43,6 +43,8 @@ public class RobotContainer {
     Swervedrive m_swerve = new Swervedrive();
     
     private void setupAutos(){      
+
+
       NamedCommands.registerCommand("runIntake", IntakeCommands.setIntakeSpeedOnce(intakeSubsystem,Constants.IntakeConstants.k_intakeSpeedRPS));
       NamedCommands.registerCommand("brakeIntake", IntakeCommands.setIntakeSpeedOnce(intakeSubsystem,0));
       NamedCommands.registerCommand("runHopper", HopperCommands.setHopperSpeedOnce(hopperSubsystem,Constants.HopperConstants.k_hopperSpeedRPS));
@@ -53,6 +55,7 @@ public class RobotContainer {
       NamedCommands.registerCommand("brakeLauncher", LauncherCommands.setlaunchSpeedOnce(launcherSubsystem,0)); 
       NamedCommands.registerCommand("deployIntake", IntakeCommands.deployToSetpointOnce(intakeSubsystem,Constants.IntakeConstants.k_intakeSetpointDeploy)); 
       NamedCommands.registerCommand("retractIntake", IntakeCommands.deployToSetpointOnce(intakeSubsystem,Constants.IntakeConstants.k_intakeSetpointRetract)); 
+      NamedCommands.registerCommand("TYSMDarren", getAutonomousCommand());
       
       NamedCommands.registerCommand("stopEverything", Commands.sequence(
         LauncherCommands.setlaunchSpeedOnce(launcherSubsystem, 0),
@@ -71,7 +74,7 @@ public class RobotContainer {
 
       NamedCommands.registerCommand("endAuto", Commands.runOnce(()->endAuto()));
       
-      autoChooser = AutoBuilder.buildAutoChooser("LauncherTest");
+      autoChooser = AutoBuilder.buildAutoChooser("TYSMDarren");
       SmartDashboard.putData("Auto Chooser", autoChooser);
     }
 
