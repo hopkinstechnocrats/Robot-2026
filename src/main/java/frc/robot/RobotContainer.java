@@ -74,7 +74,7 @@ public class RobotContainer {
 
       NamedCommands.registerCommand("endAuto", Commands.runOnce(()->endAuto()));
       
-      autoChooser = AutoBuilder.buildAutoChooser("TYSMDarren");
+      autoChooser = AutoBuilder.buildAutoChooser("TYSMDarren!");
       SmartDashboard.putData("Auto Chooser", autoChooser);
     }
 
